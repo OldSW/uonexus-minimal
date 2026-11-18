@@ -101,7 +101,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 CMD ["npm", "run", "start:minimal"]
 
 # --- nginx -------------------------------------------------------------------
-FROM alpine:3.20 AS nginx
+FROM alpine:3.24 AS nginx
 RUN apk add --no-cache nginx nginx-mod-http-brotli \
     && mkdir -p /var/log/nginx /var/cache/nginx /var/run /var/lib/nginx/logs /var/lib/nginx/tmp \
     && chown -R nginx:nginx /var/log/nginx /var/cache/nginx /var/lib/nginx \

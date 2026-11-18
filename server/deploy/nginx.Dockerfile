@@ -7,9 +7,9 @@
 # official base image — `apk add nginx-mod-http-brotli` errors with
 # unsatisfiable deps.
 #
-# Workaround: build straight from alpine:3.20, install Alpine's
+# Workaround: build straight from alpine:3.24, install Alpine's
 # nginx + brotli module side by side. Alpine's nginx ships the same
-# binary surface area (1.27.x current) and is fully compatible with
+# binary surface area (1.30.x current) and is fully compatible with
 # our config files; the only difference is which init scripts /
 # user are pre-created (irrelevant under docker-compose, where we
 # define them ourselves).
@@ -24,7 +24,7 @@
 # enforced implicitly because every browser meeting the rest of the
 # wasm CUO requirements (SharedArrayBuffer, COOP/COEP, WebAssembly,
 # WebGL2 — all post-2017) supports brotli too.
-FROM alpine:3.20
+FROM alpine:3.24
 
 RUN apk add --no-cache \
     nginx \
